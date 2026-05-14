@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis XV Años | Luciana</title>
+    <title>Mis XV Años | Luciana Rodas Bernal</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +104,7 @@
         .hero-content { position: relative; z-index: 3; max-width: 800px; text-align: center; }
         .hero-badge { display: inline-block; padding: 0.5rem 2rem; border: 1px solid rgba(212,185,144,0.5); border-radius: 50px; font-size: 0.7rem; letter-spacing: 0.25em; color: var(--gold-light); backdrop-filter: blur(10px); margin-bottom: 2rem; }
         .hero-title { font-family: var(--font-script); font-size: clamp(3rem, 7vw, 6rem); color: #fff; text-shadow: 0 0 60px rgba(150,180,220,0.5); }
-        .hero-name { font-family: var(--font-script); font-size: clamp(4.5rem, 10vw, 8rem); background: linear-gradient(180deg, #fff 0%, #d0d5e5 30%, #b8c8dd 70%, #c4b198 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 0 50px rgba(180,160,130,0.6)); }
+        .hero-name { font-family: var(--font-script); font-size: clamp(3.5rem, 8vw, 6rem); background: linear-gradient(180deg, #fff 0%, #d0d5e5 30%, #b8c8dd 70%, #c4b198 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 0 50px rgba(180,160,130,0.6)); line-height: 1.2; }
         .hero-subtitle { font-family: var(--font-elegant); font-style: italic; font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--plateado-brillante); margin-bottom: 3rem; }
         .hero-btn { display: inline-block; padding: 1rem 3rem; border: 1px solid rgba(212,185,144,0.5); border-radius: 50px; color: #fff; font-family: var(--font-elegant); font-size: 1.1rem; letter-spacing: 0.08em; text-decoration: none; backdrop-filter: blur(10px); transition: 0.5s; }
         .hero-btn:hover { border-color: var(--gold); box-shadow: 0 0 50px rgba(212,185,144,0.3); transform: translateY(-3px); }
@@ -228,13 +228,13 @@
         }
         .invitation-name {
             font-family: var(--font-script);
-            font-size: 5rem;
+            font-size: 4rem;
             color: #fff;
             margin: 1rem 0;
             position: relative;
             z-index: 4;
             text-shadow: 0 0 40px rgba(212,185,144,0.7);
-            line-height: 1;
+            line-height: 1.2;
         }
         .invitation-date {
             font-family: var(--font-display);
@@ -426,8 +426,9 @@
         @media (max-width: 768px) {
             .letter-card { padding: 3rem 2rem; border-radius: 30px; }
             .floral-ornament { font-size: 1.6rem; }
-            .invitation-name { font-size: 3.5rem; }
+            .invitation-name { font-size: 3rem; }
             .invitation-date { font-size: 1.5rem; }
+            .hero-name { font-size: clamp(2.8rem, 7vw, 4.5rem); }
         }
     </style>
 </head>
@@ -435,7 +436,7 @@
     <div class="bokeh-overlay"></div>
     <div id="tsparticles"></div>
 
-    <img src="foto16.jpeg" alt="Luciana" class="hero-portrait" id="heroPortrait">
+    <img src="foto16.jpeg" alt="Luciana Rodas Bernal" class="hero-portrait" id="heroPortrait">
 
     <nav class="nav-floating" id="navFloating">
         <a href="#hero">Inicio</a><span class="nav-dot"></span>
@@ -445,15 +446,17 @@
         <a href="#rsvp">RSVP</a>
     </nav>
 
-    <button class="music-toggle" id="musicToggle"><span class="music-icon">🎵</span><span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span></button>
-    <audio id="bgMusic" loop preload="none"><source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_2d2f1a8b6f.mp3" type="audio/mpeg"></audio>
+    <button class="music-toggle playing" id="musicToggle"><span class="music-icon" style="display:none;">🎵</span><span class="eq-bars" style="display:flex;"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span></button>
+    <audio id="bgMusic" loop autoplay>
+        <source src="nastelbom-romantic-454545.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- Hero -->
     <section class="hero-section" id="hero">
         <div class="hero-content">
             <div class="hero-badge">✦ Celebración de Ensueño ✦</div>
             <h1 class="hero-title">Mis XV Años</h1>
-            <p class="hero-name">Luciana</p>
+            <p class="hero-name">Luciana<br>Rodas Bernal</p>
             <p class="hero-subtitle">Una noche mágica donde los sueños<br>se visten de luz y recuerdos eternos.</p>
             <a href="#countdown" class="hero-btn">Descubre la Magia</a>
         </div>
@@ -489,7 +492,7 @@
                     <div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div>
 
                     <p class="invitation-line">LA FAMILIA DE</p>
-                    <p class="invitation-parents">Luciana</p>
+                    <p class="invitation-parents">Luciana Rodas Bernal</p>
                     <p class="invitation-phrase">tiene el honor de invitarte a celebrar sus</p>
                     <p class="invitation-name">Quince Años</p>
                     <div class="ornament-divider"><span class="line"></span><span class="icon">❦</span><span class="line"></span></div>
@@ -672,12 +675,50 @@
             updateCountdown();
             setInterval(updateCountdown, 1000);
 
-            const musicToggle = document.getElementById('musicToggle');
+            // ============ MÚSICA AUTO-PLAY ============
             const bgMusic = document.getElementById('bgMusic');
-            let playing = false;
+            const musicToggle = document.getElementById('musicToggle');
+            let playing = true; // Inicia reproduciendo
+
+            // Forzar auto-play al cargar
+            window.addEventListener('load', () => {
+                bgMusic.play().then(() => {
+                    musicToggle.classList.add('playing');
+                    document.querySelector('.music-icon').style.display = 'none';
+                    document.querySelector('.eq-bars').style.display = 'flex';
+                }).catch(() => {
+                    // Si el autoplay es bloqueado, intentar de nuevo con interacción
+                    console.log('Autoplay bloqueado, esperando interacción...');
+                });
+            });
+
+            // También intentar en el primer scroll o clic (para navegadores que bloquean autoplay)
+            document.addEventListener('click', function startMusic() {
+                if (bgMusic.paused) {
+                    bgMusic.play().then(() => {
+                        musicToggle.classList.add('playing');
+                        document.querySelector('.music-icon').style.display = 'none';
+                        document.querySelector('.eq-bars').style.display = 'flex';
+                    });
+                }
+            }, { once: true });
+
+            // Botón para silenciar/reactivar
             musicToggle.addEventListener('click', () => {
-                if (!playing) { bgMusic.play().then(() => { musicToggle.classList.add('playing'); playing = true; }).catch(()=>{}); }
-                else { bgMusic.pause(); musicToggle.classList.remove('playing'); playing = false; }
+                if (playing) {
+                    bgMusic.pause();
+                    musicToggle.classList.remove('playing');
+                    document.querySelector('.music-icon').style.display = 'block';
+                    document.querySelector('.eq-bars').style.display = 'none';
+                    playing = false;
+                } else {
+                    bgMusic.play().then(() => {
+                        musicToggle.classList.add('playing');
+                        document.querySelector('.music-icon').style.display = 'none';
+                        document.querySelector('.eq-bars').style.display = 'flex';
+                        playing = true;
+                    });
+                }
             });
 
             const lightbox = document.getElementById('lightbox');
@@ -691,32 +732,35 @@
             document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('active'));
             lightbox.addEventListener('click', e => { if(e.target === lightbox) lightbox.classList.remove('active'); });
 
-            // ============ NUEVA LÓGICA: ENVIAR A WHATSAPP ============
             document.getElementById('rsvpForm').addEventListener('submit', e => {
                 e.preventDefault();
                 const nameInput = document.getElementById('rsvpName');
                 const nombre = nameInput.value.trim();
                 if (nombre) {
-                    // Número de WhatsApp en formato internacional sin el '+' para wa.me
                     const phoneNumber = '573148136065';
-                    // Mensaje predefinido (se codifica para URL)
-                    const mensaje = `¡Hola! Soy ${nombre} y confirmo mi asistencia a los XV años de Luciana.`;
+                    const mensaje = `¡Hola! Soy ${nombre} y confirmo mi asistencia a los XV años de Luciana Rodas Bernal.`;
                     const encodedMessage = encodeURIComponent(mensaje);
-                    // Construir URL de WhatsApp
                     const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
                     
-                    // Mostrar mensaje de redirección
                     const success = document.getElementById('rsvpSuccess');
                     success.style.display = 'block';
                     success.textContent = '🎉 ¡Gracias! Abriendo WhatsApp...';
                     
-                    // Abrir en nueva pestaña después de un breve retraso
                     setTimeout(() => {
                         window.open(whatsappURL, '_blank');
                         success.style.display = 'none';
                         e.target.reset();
                     }, 800);
                 }
+            });
+
+            window.addEventListener('scroll', () => document.getElementById('navFloating').classList.toggle('scrolled', window.scrollY > 80));
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) lenis.scrollTo(target, { offset: -50, duration: 1.5 });
+                });
             });
         })();
     </script>
