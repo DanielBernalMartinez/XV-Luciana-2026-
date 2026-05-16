@@ -199,80 +199,30 @@
         .rsvp-btn:hover { box-shadow: 0 0 50px rgba(212,185,144,0.3); transform: translateY(-3px); }
         .section-title { text-align: center; font-family: var(--font-script); font-size: clamp(2.5rem, 5vw, 3.8rem); color: #fff; margin-bottom: 2.5rem; text-shadow: 0 0 40px rgba(180,160,130,0.5); }
 
-        /* ==================================================== */
-        /*   SECCIÓN LLUVIA DE SOBRES (MEJORADA)              */
-        /* ==================================================== */
-        .lluvia-card-wrapper {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .lluvia-card {
-            background: rgba(12, 28, 48, 0.45);
-            backdrop-filter: blur(30px);
-            border: 1px solid rgba(212,185,144,0.35);
-            border-radius: 36px;
-            padding: 4rem 3rem;
-            text-align: center;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 50px rgba(180,160,130,0.2);
-            position: relative;
-            overflow: hidden;
-        }
-        .lluvia-card::before {
-            content: '';
-            position: absolute;
-            inset: 8px;
-            border-radius: 28px;
-            border: 1px dashed rgba(212,185,144,0.25);
-            pointer-events: none;
-            animation: borderPulse 4s ease-in-out infinite;
-        }
-        .lluvia-title {
-            font-family: var(--font-script);
-            font-size: 3.5rem;
-            color: #fff;
-            margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 4;
-            text-shadow: 0 0 30px rgba(212,185,144,0.6);
-        }
-        .lluvia-message {
-            font-family: var(--font-elegant);
-            font-style: italic;
-            font-size: 1.2rem;
-            color: var(--blanco-perla);
-            line-height: 1.9;
-            letter-spacing: 0.05em;
-            position: relative;
-            z-index: 4;
-        }
-        .lluvia-message strong {
-            color: var(--gold-light);
-            font-weight: 500;
-        }
-        /* Sobres flotando alrededor */
-        .envelope-float {
-            position: absolute;
-            font-size: 2.5rem;
-            z-index: 2;
-            animation: envelopeFloat 5s ease-in-out infinite;
-            filter: drop-shadow(0 0 10px rgba(212,185,144,0.5));
-            pointer-events: none;
-        }
+        /* Lluvia de Sobres */
+        .lluvia-card-wrapper { position: relative; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .lluvia-card { background: rgba(12, 28, 48, 0.45); backdrop-filter: blur(30px); border: 1px solid rgba(212,185,144,0.35); border-radius: 36px; padding: 4rem 3rem; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 50px rgba(180,160,130,0.2); position: relative; overflow: hidden; }
+        .lluvia-card::before { content: ''; position: absolute; inset: 8px; border-radius: 28px; border: 1px dashed rgba(212,185,144,0.25); pointer-events: none; animation: borderPulse 4s ease-in-out infinite; }
+        .lluvia-title { font-family: var(--font-script); font-size: 3.5rem; color: #fff; margin-bottom: 1.5rem; position: relative; z-index: 4; text-shadow: 0 0 30px rgba(212,185,144,0.6); }
+        .lluvia-message { font-family: var(--font-elegant); font-style: italic; font-size: 1.2rem; color: var(--blanco-perla); line-height: 1.9; letter-spacing: 0.05em; position: relative; z-index: 4; }
+        .lluvia-message strong { color: var(--gold-light); font-weight: 500; }
+        .envelope-float { position: absolute; font-size: 2.5rem; z-index: 2; animation: envelopeFloat 5s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(212,185,144,0.5)); pointer-events: none; }
         .envelope-float:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
         .envelope-float:nth-child(2) { top: 20%; right: 8%; animation-delay: 1.2s; }
         .envelope-float:nth-child(3) { bottom: 15%; left: 10%; animation-delay: 2.4s; }
         .envelope-float:nth-child(4) { bottom: 25%; right: 5%; animation-delay: 3.6s; }
         .envelope-float:nth-child(5) { top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 4.8s; font-size: 3rem; opacity: 0.8; }
-        @keyframes envelopeFloat {
-            0%,100% { transform: translateY(0) rotate(-2deg); }
-            50% { transform: translateY(-18px) rotate(2deg); }
+        @keyframes envelopeFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
+        @media (max-width: 768px) { .lluvia-card { padding: 3rem 2rem; } .lluvia-title { font-size: 2.8rem; } .envelope-float { font-size: 2rem; } }
+
+        /* Número de teléfono grande en RSVP */
+        .phone-large {
+            color: var(--gold-light);
+            font-size: 2rem;
+            letter-spacing: 0.05em;
         }
-        @media (max-width: 768px) {
-            .lluvia-card { padding: 3rem 2rem; }
-            .lluvia-title { font-size: 2.8rem; }
-            .envelope-float { font-size: 2rem; }
+        @media (max-width: 480px) {
+            .phone-large { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -402,19 +352,17 @@
         </div>
     </section>
 
-    <!-- 🌧️ Lluvia de Sobres (MEJORADA) -->
+    <!-- Lluvia de Sobres -->
     <section class="section" id="lluvia">
         <div class="section-inner">
             <h2 class="section-title">Lluvia de Sobres</h2>
             <div class="lluvia-card-wrapper">
                 <div class="lluvia-card">
-                    <!-- Sobres flotando -->
                     <span class="envelope-float">💌</span>
                     <span class="envelope-float">✉️</span>
                     <span class="envelope-float">💌</span>
                     <span class="envelope-float">✉️</span>
                     <span class="envelope-float">💝</span>
-                    <!-- Destellos -->
                     <div class="sparkle"></div>
                     <div class="sparkle"></div>
                     <div class="sparkle"></div>
@@ -473,7 +421,7 @@
                 <p id="rsvpSuccess" style="display:none; color:#b8d8b8; margin-top:1rem;">🎉 ¡Gracias! Serás redirigido a WhatsApp...</p>
                 <p style="text-align:center; margin-top:1.5rem; font-family:var(--font-elegant); font-style:italic; color:var(--plateado);">
                     También puedes confirmar directamente al WhatsApp:<br>
-                    <strong style="color:var(--gold-light);">+57 314 8136065</strong>
+                    <strong class="phone-large">+57 314 8136065</strong>
                 </p>
             </div>
         </div>
