@@ -116,231 +116,47 @@
         .countdown-number { font-family: var(--font-elegant); font-size: clamp(2.5rem, 5vw, 4rem); color: #fff; text-shadow: 0 0 30px var(--glow-azul); }
         .countdown-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--plateado); }
 
-        /* ==================================================== */
-        /*   CARTA DE INVITACIÓN - VERSIÓN LUJOSA Y DECORADA   */
-        /* ==================================================== */
-        .letter-card-wrapper {
-            position: relative;
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 25px;
-        }
-        .floral-ornament {
-            position: absolute;
-            pointer-events: none;
-            z-index: 3;
-            font-size: 2.2rem;
-            color: var(--gold);
-            opacity: 0.7;
-            animation: floatOrnament 4s ease-in-out infinite;
-            filter: drop-shadow(0 0 12px rgba(212,185,144,0.8));
-        }
+        /* Carta de Invitación */
+        .letter-card-wrapper { position: relative; max-width: 850px; margin: 0 auto; padding: 25px; }
+        .floral-ornament { position: absolute; pointer-events: none; z-index: 3; font-size: 2.2rem; color: var(--gold); opacity: 0.7; animation: floatOrnament 4s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(212,185,144,0.8)); }
         .floral-ornament:nth-child(1) { top: -20px; left: -15px; animation-delay: 0s; }
         .floral-ornament:nth-child(2) { top: -25px; right: 15px; animation-delay: 0.8s; }
         .floral-ornament:nth-child(3) { bottom: -20px; left: 25px; animation-delay: 1.6s; }
         .floral-ornament:nth-child(4) { bottom: -15px; right: -10px; animation-delay: 2.4s; }
         .floral-ornament:nth-child(5) { top: 35%; left: -30px; animation-delay: 3.2s; }
         .floral-ornament:nth-child(6) { top: 40%; right: -25px; animation-delay: 4s; }
-
-        @keyframes floatOrnament {
-            0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
-            50% { transform: translateY(-15px) rotate(3deg); opacity: 1; }
-        }
-
-        .letter-card {
-            background: rgba(12, 28, 48, 0.5);
-            backdrop-filter: blur(35px);
-            -webkit-backdrop-filter: blur(35px);
-            border: 2px solid rgba(212,185,144,0.4);
-            border-radius: 40px;
-            padding: 5rem 4rem;
-            text-align: center;
-            box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 80px rgba(180,160,130,0.25), inset 0 0 60px rgba(212,185,144,0.05);
-            position: relative;
-            z-index: 2;
-            overflow: hidden;
-        }
-        .letter-card::before {
-            content: '';
-            position: absolute;
-            inset: 12px;
-            border-radius: 30px;
-            border: 1.5px dashed rgba(212,185,144,0.3);
-            pointer-events: none;
-            animation: borderPulse 4s ease-in-out infinite;
-            z-index: 1;
-        }
-        @keyframes borderPulse {
-            0%,100% { border-color: rgba(212,185,144,0.2); }
-            50% { border-color: rgba(212,185,144,0.55); }
-        }
-        .sparkle {
-            position: absolute;
-            width: 5px; height: 5px;
-            background: #fff;
-            border-radius: 50%;
-            box-shadow: 0 0 15px 4px rgba(255,255,220,0.9), 0 0 30px 6px rgba(212,185,144,0.6);
-            animation: sparkleFloat 3s ease-in-out infinite;
-            z-index: 3;
-            pointer-events: none;
-        }
+        @keyframes floatOrnament { 0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.5; } 50% { transform: translateY(-15px) rotate(3deg); opacity: 1; } }
+        .letter-card { background: rgba(12, 28, 48, 0.5); backdrop-filter: blur(35px); border: 2px solid rgba(212,185,144,0.4); border-radius: 40px; padding: 5rem 4rem; text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 80px rgba(180,160,130,0.25), inset 0 0 60px rgba(212,185,144,0.05); position: relative; z-index: 2; overflow: hidden; }
+        .letter-card::before { content: ''; position: absolute; inset: 12px; border-radius: 30px; border: 1.5px dashed rgba(212,185,144,0.3); pointer-events: none; animation: borderPulse 4s ease-in-out infinite; z-index: 1; }
+        @keyframes borderPulse { 0%,100% { border-color: rgba(212,185,144,0.2); } 50% { border-color: rgba(212,185,144,0.55); } }
+        .sparkle { position: absolute; width: 5px; height: 5px; background: #fff; border-radius: 50%; box-shadow: 0 0 15px 4px rgba(255,255,220,0.9), 0 0 30px 6px rgba(212,185,144,0.6); animation: sparkleFloat 3s ease-in-out infinite; z-index: 3; pointer-events: none; }
         .sparkle:nth-child(1) { top: 8%; left: 12%; animation-delay: 0s; }
         .sparkle:nth-child(2) { top: 18%; right: 8%; animation-delay: 0.7s; }
         .sparkle:nth-child(3) { bottom: 12%; left: 18%; animation-delay: 1.4s; }
         .sparkle:nth-child(4) { bottom: 22%; right: 12%; animation-delay: 2.1s; }
         .sparkle:nth-child(5) { top: 45%; left: 5%; animation-delay: 2.8s; }
         .sparkle:nth-child(6) { top: 50%; right: 5%; animation-delay: 3.5s; }
+        @keyframes sparkleFloat { 0%,100% { transform: translateY(0) scale(0.7); opacity: 0.3; } 50% { transform: translateY(-20px) scale(1.8); opacity: 1; } }
+        .invitation-line { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.8rem; position: relative; z-index: 4; }
+        .invitation-parents { font-family: var(--font-script); font-size: 2.2rem; color: #fff; margin: 1rem 0; position: relative; z-index: 4; text-shadow: 0 0 20px rgba(212,185,144,0.5); }
+        .invitation-phrase { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; letter-spacing: 0.15em; color: var(--plateado-brillante); margin: 1.5rem 0; position: relative; z-index: 4; }
+        .invitation-name { font-family: var(--font-script); font-size: 4rem; color: #fff; margin: 1rem 0; position: relative; z-index: 4; text-shadow: 0 0 40px rgba(212,185,144,0.7); line-height: 1.2; }
+        .invitation-date { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.1em; color: var(--gold); margin: 1rem 0; position: relative; z-index: 4; font-weight: 500; }
+        .invitation-details { font-family: var(--font-elegant); font-size: 1.2rem; color: var(--blanco-perla); line-height: 2.2; letter-spacing: 0.06em; position: relative; z-index: 4; }
+        .ornament-divider { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 2rem 0; position: relative; z-index: 4; }
+        .ornament-divider .line { height: 1px; width: 80px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+        .ornament-divider .icon { color: var(--gold); font-size: 1.4rem; animation: sway 2.5s ease-in-out infinite; }
+        @keyframes sway { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(4deg); } }
 
-        @keyframes sparkleFloat {
-            0%,100% { transform: translateY(0) scale(0.7); opacity: 0.3; }
-            50% { transform: translateY(-20px) scale(1.8); opacity: 1; }
-        }
-
-        .invitation-line {
-            font-family: var(--font-display);
-            font-size: 1rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            margin-bottom: 0.8rem;
-            position: relative;
-            z-index: 4;
-            font-weight: 400;
-        }
-        .invitation-parents {
-            font-family: var(--font-script);
-            font-size: 2.2rem;
-            color: #fff;
-            margin: 1rem 0;
-            position: relative;
-            z-index: 4;
-            text-shadow: 0 0 20px rgba(212,185,144,0.5);
-        }
-        .invitation-phrase {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: 1.1rem;
-            letter-spacing: 0.15em;
-            color: var(--plateado-brillante);
-            margin: 1.5rem 0;
-            position: relative;
-            z-index: 4;
-        }
-        .invitation-name {
-            font-family: var(--font-script);
-            font-size: 4rem;
-            color: #fff;
-            margin: 1rem 0;
-            position: relative;
-            z-index: 4;
-            text-shadow: 0 0 40px rgba(212,185,144,0.7);
-            line-height: 1.2;
-        }
-        .invitation-date {
-            font-family: var(--font-display);
-            font-size: 2rem;
-            letter-spacing: 0.1em;
-            color: var(--gold);
-            margin: 1rem 0;
-            position: relative;
-            z-index: 4;
-            font-weight: 500;
-        }
-        .invitation-details {
-            font-family: var(--font-elegant);
-            font-size: 1.2rem;
-            color: var(--blanco-perla);
-            line-height: 2.2;
-            letter-spacing: 0.06em;
-            position: relative;
-            z-index: 4;
-        }
-        .invitation-details strong {
-            color: var(--gold-light);
-            font-weight: 500;
-        }
-        .ornament-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            margin: 2rem 0;
-            position: relative;
-            z-index: 4;
-        }
-        .ornament-divider .line {
-            height: 1px;
-            width: 80px;
-            background: linear-gradient(to right, transparent, var(--gold), transparent);
-        }
-        .ornament-divider .icon {
-            color: var(--gold);
-            font-size: 1.4rem;
-            animation: sway 2.5s ease-in-out infinite;
-        }
-        @keyframes sway {
-            0%,100% { transform: rotate(0deg); }
-            50% { transform: rotate(4deg); }
-        }
-
-        /* ==================================================== */
-        /*   GALERÍA COLLAGE - 15 FOTOS (SIN RECORTES)         */
-        /* ==================================================== */
-        .gallery-collage {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            grid-auto-rows: auto;
-            gap: 0.8rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        .gallery-item {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1.2);
-            opacity: 0;
-            transform: translateY(30px);
-            aspect-ratio: 4/3;
-        }
-        .gallery-item.visible {
-            opacity: 1;
-            transform: translateY(0);
-            transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1.2);
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            background: rgba(0,0,0,0.3);
-            transition: transform 0.7s ease, filter 0.5s ease;
-            filter: brightness(0.95) saturate(1.1);
-        }
-        .gallery-item:hover {
-            transform: translateY(-6px) scale(1.02);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 40px rgba(212,185,144,0.4);
-            z-index: 5;
-        }
-        .gallery-item:hover img {
-            transform: scale(1.05);
-            filter: brightness(1.1) saturate(1.2);
-        }
-        .gallery-item::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(10,22,51,0.6) 0%, transparent 50%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-            border-radius: 16px;
-        }
-        .gallery-item:hover::after {
-            opacity: 1;
-        }
-
+        /* Gallery */
+        .gallery-collage { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: auto; gap: 0.8rem; max-width: 1100px; margin: 0 auto; }
+        .gallery-item { position: relative; border-radius: 16px; overflow: hidden; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.4); transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1.2); opacity: 0; transform: translateY(30px); aspect-ratio: 4/3; }
+        .gallery-item.visible { opacity: 1; transform: translateY(0); transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1.2); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: contain; background: rgba(0,0,0,0.3); transition: transform 0.7s ease, filter 0.5s ease; filter: brightness(0.95) saturate(1.1); }
+        .gallery-item:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 40px rgba(212,185,144,0.4); z-index: 5; }
+        .gallery-item:hover img { transform: scale(1.05); filter: brightness(1.1) saturate(1.2); }
+        .gallery-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,51,0.6) 0%, transparent 50%); opacity: 0; transition: opacity 0.4s; pointer-events: none; border-radius: 16px; }
+        .gallery-item:hover::after { opacity: 1; }
         .gallery-item:nth-child(1) { grid-column: span 3; grid-row: span 2; }
         .gallery-item:nth-child(2) { grid-column: span 3; grid-row: span 2; }
         .gallery-item:nth-child(3) { grid-column: span 2; grid-row: span 2; }
@@ -356,55 +172,15 @@
         .gallery-item:nth-child(13) { grid-column: span 2; grid-row: span 1; }
         .gallery-item:nth-child(14) { grid-column: span 2; grid-row: span 2; }
         .gallery-item:nth-child(15) { grid-column: span 2; grid-row: span 1; }
+        @media (max-width: 768px) { .gallery-collage { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 480px) { .gallery-collage { grid-template-columns: repeat(2, 1fr); } }
 
-        @media (max-width: 768px) {
-            .gallery-collage {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 0.5rem;
-            }
-            .gallery-item:nth-child(1) { grid-column: span 4; grid-row: span 2; }
-            .gallery-item:nth-child(2) { grid-column: span 2; grid-row: span 2; }
-            .gallery-item:nth-child(3) { grid-column: span 2; grid-row: span 2; }
-            .gallery-item:nth-child(4) { grid-column: span 2; grid-row: span 1; }
-            .gallery-item:nth-child(5) { grid-column: span 2; grid-row: span 1; }
-            .gallery-item:nth-child(6) { grid-column: span 2; grid-row: span 2; }
-            .gallery-item:nth-child(7) { grid-column: span 2; grid-row: span 1; }
-            .gallery-item:nth-child(8) { grid-column: span 2; grid-row: span 1; }
-            .gallery-item:nth-child(9) { grid-column: span 4; grid-row: span 2; }
-            .gallery-item:nth-child(10) { grid-column: span 2; grid-row: span 2; }
-            .gallery-item:nth-child(11) { grid-column: span 2; grid-row: span 1; }
-            .gallery-item:nth-child(12) { grid-column: span 2; grid-row: span 1; }
-            .gallery-item:nth-child(13) { grid-column: span 2; grid-row: span 1; }
-            .gallery-item:nth-child(14) { grid-column: span 2; grid-row: span 2; }
-            .gallery-item:nth-child(15) { grid-column: span 2; grid-row: span 1; }
-        }
-        @media (max-width: 480px) {
-            .gallery-collage {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .gallery-item { grid-column: span 1 !important; grid-row: span 1 !important; aspect-ratio: 3/4; }
-            .gallery-item:nth-child(1) { grid-column: span 2 !important; grid-row: span 2 !important; }
-            .gallery-item:nth-child(9) { grid-column: span 2 !important; grid-row: span 2 !important; }
-            .gallery-item:nth-child(14) { grid-column: span 2 !important; grid-row: span 2 !important; }
-        }
-
-        /* Lightbox */
+        /* Lightbox, info, etc. */
         .lightbox { position: fixed; inset: 0; z-index: 99999; background: rgba(5,10,20,0.95); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.4s; }
         .lightbox.active { opacity: 1; pointer-events: all; }
         .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 14px; transform: scale(0.9); transition: 0.5s; }
         .lightbox.active img { transform: scale(1); }
-        .lightbox-close {
-            position: absolute; top: 2rem; right: 2rem;
-            font-size: 2rem; color: #fff; cursor: pointer;
-            width: 50px; height: 50px; display: flex;
-            align-items: center; justify-content: center;
-            border-radius: 50%; background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.2);
-            transition: 0.3s;
-        }
-        .lightbox-close:hover { background: rgba(255,255,255,0.15); }
-
-        /* Info cards, dress code, RSVP */
+        .lightbox-close { position: absolute; top: 2rem; right: 2rem; font-size: 2rem; color: #fff; cursor: pointer; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); }
         .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem; }
         .info-card { background: rgba(12,28,48,0.5); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 2.5rem 2rem; text-align: center; transition: 0.5s; }
         .info-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px var(--glow-azul); }
@@ -423,12 +199,80 @@
         .rsvp-btn:hover { box-shadow: 0 0 50px rgba(212,185,144,0.3); transform: translateY(-3px); }
         .section-title { text-align: center; font-family: var(--font-script); font-size: clamp(2.5rem, 5vw, 3.8rem); color: #fff; margin-bottom: 2.5rem; text-shadow: 0 0 40px rgba(180,160,130,0.5); }
 
+        /* ==================================================== */
+        /*   SECCIÓN LLUVIA DE SOBRES (MEJORADA)              */
+        /* ==================================================== */
+        .lluvia-card-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .lluvia-card {
+            background: rgba(12, 28, 48, 0.45);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(212,185,144,0.35);
+            border-radius: 36px;
+            padding: 4rem 3rem;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 50px rgba(180,160,130,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .lluvia-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 28px;
+            border: 1px dashed rgba(212,185,144,0.25);
+            pointer-events: none;
+            animation: borderPulse 4s ease-in-out infinite;
+        }
+        .lluvia-title {
+            font-family: var(--font-script);
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 4;
+            text-shadow: 0 0 30px rgba(212,185,144,0.6);
+        }
+        .lluvia-message {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--blanco-perla);
+            line-height: 1.9;
+            letter-spacing: 0.05em;
+            position: relative;
+            z-index: 4;
+        }
+        .lluvia-message strong {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+        /* Sobres flotando alrededor */
+        .envelope-float {
+            position: absolute;
+            font-size: 2.5rem;
+            z-index: 2;
+            animation: envelopeFloat 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(212,185,144,0.5));
+            pointer-events: none;
+        }
+        .envelope-float:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .envelope-float:nth-child(2) { top: 20%; right: 8%; animation-delay: 1.2s; }
+        .envelope-float:nth-child(3) { bottom: 15%; left: 10%; animation-delay: 2.4s; }
+        .envelope-float:nth-child(4) { bottom: 25%; right: 5%; animation-delay: 3.6s; }
+        .envelope-float:nth-child(5) { top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 4.8s; font-size: 3rem; opacity: 0.8; }
+        @keyframes envelopeFloat {
+            0%,100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-18px) rotate(2deg); }
+        }
         @media (max-width: 768px) {
-            .letter-card { padding: 3rem 2rem; border-radius: 30px; }
-            .floral-ornament { font-size: 1.6rem; }
-            .invitation-name { font-size: 3rem; }
-            .invitation-date { font-size: 1.5rem; }
-            .hero-name { font-size: clamp(2.8rem, 7vw, 4.5rem); }
+            .lluvia-card { padding: 3rem 2rem; }
+            .lluvia-title { font-size: 2.8rem; }
+            .envelope-float { font-size: 2rem; }
         }
     </style>
 </head>
@@ -442,12 +286,14 @@
         <a href="#hero">Inicio</a><span class="nav-dot"></span>
         <a href="#countdown">Cuenta Regresiva</a><span class="nav-dot"></span>
         <a href="#info">Evento</a><span class="nav-dot"></span>
+        <a href="#dresscode">Vestimenta</a><span class="nav-dot"></span>
+        <a href="#lluvia">Lluvia de Sobres</a><span class="nav-dot"></span>
         <a href="#gallery">Galería</a><span class="nav-dot"></span>
         <a href="#rsvp">RSVP</a>
     </nav>
 
-    <button class="music-toggle playing" id="musicToggle"><span class="music-icon" style="display:none;">🎵</span><span class="eq-bars" style="display:flex;"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span></button>
-    <audio id="bgMusic" loop autoplay>
+    <button class="music-toggle playing" id="musicToggle"><span class="music-icon">🎵</span><span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span></button>
+    <audio id="bgMusic" loop preload="auto" autoplay>
         <source src="nastelbom-romantic-454545.mp3" type="audio/mpeg">
     </audio>
 
@@ -486,11 +332,9 @@
                 <div class="floral-ornament">🌸</div>
                 <div class="floral-ornament">❁</div>
                 <div class="floral-ornament">✿</div>
-
                 <div class="letter-card">
                     <div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div>
                     <div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div>
-
                     <p class="invitation-line">LA FAMILIA DE</p>
                     <p class="invitation-parents">Luciana Rodas Bernal</p>
                     <p class="invitation-phrase">tiene el honor de invitarte a celebrar sus</p>
@@ -558,7 +402,39 @@
         </div>
     </section>
 
-    <!-- Galería collage con tus 15 fotos -->
+    <!-- 🌧️ Lluvia de Sobres (MEJORADA) -->
+    <section class="section" id="lluvia">
+        <div class="section-inner">
+            <h2 class="section-title">Lluvia de Sobres</h2>
+            <div class="lluvia-card-wrapper">
+                <div class="lluvia-card">
+                    <!-- Sobres flotando -->
+                    <span class="envelope-float">💌</span>
+                    <span class="envelope-float">✉️</span>
+                    <span class="envelope-float">💌</span>
+                    <span class="envelope-float">✉️</span>
+                    <span class="envelope-float">💝</span>
+                    <!-- Destellos -->
+                    <div class="sparkle"></div>
+                    <div class="sparkle"></div>
+                    <div class="sparkle"></div>
+                    <p class="lluvia-title">Lluvia de Sobres</p>
+                    <p class="lluvia-message">
+                        Para quienes deseen bendecir a <strong>Luciana</strong> en esta noche tan especial,<br>
+                        tendremos el tradicional <strong>Baile del Sobre</strong>.<br><br>
+                        Tu cariño y buenos deseos serán el mejor regalo<br>
+                        para comenzar juntos este nuevo capítulo de su vida.
+                    </p>
+                    <div class="ornament-divider"><span class="line"></span><span class="icon">💵</span><span class="line"></span></div>
+                    <p style="font-family:var(--font-elegant); font-style:italic; color:var(--gold-light); margin-top:1rem; font-size:1.1rem;">
+                        "Que la abundancia y la alegría acompañen siempre su camino."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
     <section class="section" id="gallery">
         <div class="section-inner">
             <h2 class="section-title">Galería de Sueños</h2>
@@ -583,12 +459,9 @@
     </section>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" id="lightboxClose">✕</span>
-        <img src="" id="lightboxImg" alt="Vista ampliada">
-    </div>
+    <div class="lightbox" id="lightbox"><span class="lightbox-close" id="lightboxClose">✕</span><img src="" id="lightboxImg" alt="Vista ampliada"></div>
 
-    <!-- RSVP con envío a WhatsApp -->
+    <!-- RSVP -->
     <section class="section" id="rsvp">
         <div class="section-inner">
             <h2 class="section-title">Confirmar Asistencia</h2>
@@ -640,7 +513,7 @@
             gsap.registerPlugin(ScrollTrigger);
             gsap.to("#heroPortrait", { y: "10%", ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
 
-            const elements = document.querySelectorAll('.countdown-card, .letter-card, .info-card, .dresscode-card, .rsvp-card');
+            const elements = document.querySelectorAll('.countdown-card, .letter-card, .info-card, .dresscode-card, .lluvia-card, .gallery-item, .rsvp-card');
             elements.forEach(el => {
                 gsap.fromTo(el, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
             });
@@ -649,16 +522,8 @@
             galleryItems.forEach((item, index) => {
                 gsap.fromTo(item, 
                     { opacity: 0, y: 40, scale: 0.95 },
-                    { 
-                        opacity: 1, y: 0, scale: 1,
-                        duration: 0.8, 
-                        ease: "power3.out",
-                        delay: index * 0.08,
-                        scrollTrigger: {
-                            trigger: item,
-                            start: "top 90%",
-                            toggleActions: "play none none none"
-                        }
+                    { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out", delay: index * 0.08,
+                      scrollTrigger: { trigger: item, start: "top 90%", toggleActions: "play none none none" }
                     }
                 );
             });
@@ -675,52 +540,35 @@
             updateCountdown();
             setInterval(updateCountdown, 1000);
 
-            // ============ MÚSICA AUTO-PLAY ============
+            // Música auto-play y toggle
             const bgMusic = document.getElementById('bgMusic');
             const musicToggle = document.getElementById('musicToggle');
-            let playing = true; // Inicia reproduciendo
-
-            // Forzar auto-play al cargar
-            window.addEventListener('load', () => {
-                bgMusic.play().then(() => {
-                    musicToggle.classList.add('playing');
-                    document.querySelector('.music-icon').style.display = 'none';
-                    document.querySelector('.eq-bars').style.display = 'flex';
-                }).catch(() => {
-                    // Si el autoplay es bloqueado, intentar de nuevo con interacción
-                    console.log('Autoplay bloqueado, esperando interacción...');
-                });
-            });
-
-            // También intentar en el primer scroll o clic (para navegadores que bloquean autoplay)
-            document.addEventListener('click', function startMusic() {
-                if (bgMusic.paused) {
+            let playing = true;
+            bgMusic.play().catch(() => {
+                playing = false;
+                musicToggle.classList.remove('playing');
+                document.addEventListener('click', function startMusic() {
                     bgMusic.play().then(() => {
-                        musicToggle.classList.add('playing');
-                        document.querySelector('.music-icon').style.display = 'none';
-                        document.querySelector('.eq-bars').style.display = 'flex';
-                    });
-                }
-            }, { once: true });
-
-            // Botón para silenciar/reactivar
-            musicToggle.addEventListener('click', () => {
-                if (playing) {
-                    bgMusic.pause();
-                    musicToggle.classList.remove('playing');
-                    document.querySelector('.music-icon').style.display = 'block';
-                    document.querySelector('.eq-bars').style.display = 'none';
-                    playing = false;
-                } else {
-                    bgMusic.play().then(() => {
-                        musicToggle.classList.add('playing');
-                        document.querySelector('.music-icon').style.display = 'none';
-                        document.querySelector('.eq-bars').style.display = 'flex';
                         playing = true;
+                        musicToggle.classList.add('playing');
+                    }).catch(() => {});
+                    document.removeEventListener('click', startMusic);
+                }, { once: true });
+            });
+            musicToggle.addEventListener('click', () => {
+                if (!playing) {
+                    bgMusic.play().then(() => {
+                        playing = true;
+                        musicToggle.classList.add('playing');
                     });
+                } else {
+                    bgMusic.pause();
+                    playing = false;
+                    musicToggle.classList.remove('playing');
                 }
             });
 
+            // Lightbox
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightboxImg');
             galleryItems.forEach(item => {
@@ -734,18 +582,14 @@
 
             document.getElementById('rsvpForm').addEventListener('submit', e => {
                 e.preventDefault();
-                const nameInput = document.getElementById('rsvpName');
-                const nombre = nameInput.value.trim();
+                const nombre = document.getElementById('rsvpName').value.trim();
                 if (nombre) {
                     const phoneNumber = '573148136065';
                     const mensaje = `¡Hola! Soy ${nombre} y confirmo mi asistencia a los XV años de Luciana Rodas Bernal.`;
-                    const encodedMessage = encodeURIComponent(mensaje);
-                    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-                    
+                    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(mensaje)}`;
                     const success = document.getElementById('rsvpSuccess');
                     success.style.display = 'block';
                     success.textContent = '🎉 ¡Gracias! Abriendo WhatsApp...';
-                    
                     setTimeout(() => {
                         window.open(whatsappURL, '_blank');
                         success.style.display = 'none';
